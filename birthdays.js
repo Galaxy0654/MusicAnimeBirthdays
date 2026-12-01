@@ -11,13 +11,8 @@ window.BIRTHDAY_CONFIG = {
       color: "#D6B82E",
       avatarDir: "CV",
     },
-    contact: {
-      label: "熟人",
-      color: "#7f8c8d",
-    },
   },
   DEFAULT_COLOR: "#b2bec3",
-  LOCAL_CONTACTS_KEY: "birthday.contacts.v1",
 };
 
 window.BIRTHDAY_DATA = {

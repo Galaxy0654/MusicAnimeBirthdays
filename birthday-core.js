@@ -160,98 +160,19 @@
     });
   }
 
-  function contactSubject(contact) {
-    const type = subjectTypes.contact || {};
-    const tags = Array.isArray(contact.tags) ? contact.tags.filter(Boolean) : [];
-    const context = [type.label || "熟人", contact.relation, ...tags]
-      .filter(Boolean)
-      .join(" / ");
-
-    return withBirthday({
-      ...contact,
-      subjectType: "contact",
-      contextText: context,
-      relationText: "",
-      colorKey: "contact",
-      colorLabel: type.label || "熟人",
-      color: type.color || CONFIG.DEFAULT_COLOR || "#b2bec3",
-      avatarDir: type.avatarDir || "",
-    });
-  }
-
   const publicCharacterSubjects = characters
     .map(characterSubject)
     .filter(Boolean);
   const publicVoiceActorSubjects = voiceActors
     .map(voiceActorSubject)
     .filter(Boolean);
-  const bundledContactSubjects = (
-    Array.isArray(global.BIRTHDAY_CONTACTS) ? global.BIRTHDAY_CONTACTS : []
-  )
-    .map(contactSubject)
-    .filter(Boolean);
   const publicSubjects = [
     ...publicCharacterSubjects,
     ...publicVoiceActorSubjects,
-    ...bundledContactSubjects,
   ];
-  const publicSubjectIds = new Set(publicSubjects.map(subject => subject.id));
-
-  function parseLocalContacts(raw) {
-    if (!raw) return [];
-
-    let rows = raw;
-    if (typeof raw === "string") {
-      try {
-        rows = JSON.parse(raw);
-      } catch (error) {
-        console.warn("本地熟人数据不是有效 JSON，已忽略。", error);
-        return [];
-      }
-    }
-
-    if (!Array.isArray(rows)) {
-      console.warn("本地熟人数据必须是数组，已忽略。");
-      return [];
-    }
-
-    const subjects = [];
-    const seenIds = new Set();
-
-    for (const row of rows) {
-      if (!row || typeof row !== "object") continue;
-      if (!row.id || !row.name || publicSubjectIds.has(row.id) || seenIds.has(row.id)) {
-        console.warn("跳过 ID 无效或重复的本地熟人记录。", row);
-        continue;
-      }
-
-      const subject = contactSubject(row);
-      if (!subject) {
-        console.warn("跳过生日无效的本地熟人记录。", row);
-        continue;
-      }
-
-      seenIds.add(row.id);
-      subjects.push(subject);
-    }
-
-    return subjects;
-  }
-
-  function loadLocalContacts() {
-    if (typeof global.localStorage === "undefined") return [];
-
-    const key = CONFIG.LOCAL_CONTACTS_KEY || "birthday.contacts.v1";
-    try {
-      return parseLocalContacts(global.localStorage.getItem(key));
-    } catch (error) {
-      console.warn("读取本地熟人数据失败，已忽略。", error);
-      return [];
-    }
-  }
 
   function getBirthdaySubjects() {
-    return [...publicSubjects, ...loadLocalContacts()];
+    return publicSubjects;
   }
 
   function nowInChina() {
@@ -333,7 +254,6 @@
 
   function avatarCandidates(subject) {
     if (subject.avatar) return [subject.avatar];
-    if (subject.subjectType === "contact") return [];
     if (!subject.name) return [];
 
     const root = String(avatarConfig.root || "./avatars").replace(/\/$/, "");
@@ -472,17 +392,6 @@
       }
     }
 
-    for (const contact of bundledContactSubjects) {
-      if (ids.has(contact.id)) issues.push(`ID 重复：${contact.id}`);
-      ids.add(contact.id);
-      if (!contact.id || !contact.name) {
-        issues.push("熟人记录缺少 id 或 name。");
-      }
-      if (!parseBirthday(contact.birthday)) {
-        issues.push(`熟人 ${contact.id || contact.name} 的生日无效。`);
-      }
-    }
-
     return issues;
   }
 
@@ -535,7 +444,6 @@
     getWorks,
     nowInChina,
     parseBirthday,
-    parseLocalContacts,
     resetAvatars,
     scheduleChinaMidnightRefresh,
     subjectMetaHTML,

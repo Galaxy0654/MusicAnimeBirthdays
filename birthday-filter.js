@@ -6,7 +6,6 @@
   const DEFAULT_FILTERS = {
     showCharacters: true,
     showVoiceActors: true,
-    showContacts: true,
   };
   const listeners = new Set();
   let filters = loadFilters();
@@ -27,7 +26,6 @@
     return {
       showCharacters: value?.showCharacters !== false,
       showVoiceActors: value?.showVoiceActors !== false,
-      showContacts: value?.showContacts !== false,
       workIds: availableWorkIds.filter(id => requestedWorkIds.includes(id)),
     };
   }
@@ -69,10 +67,6 @@
       selectedWorkIds.size !== allWorkIds.size;
 
     return subjects.filter(subject => {
-      if (subject.subjectType === "contact") {
-        return active.showContacts;
-      }
-
       if (subject.subjectType === "voiceActor") {
         if (!active.showVoiceActors) return false;
         if (!workFilterActive) return true;
@@ -151,10 +145,6 @@
           <label class="filter-option">
             <input type="checkbox" data-filter-type="showVoiceActors">
             声优
-          </label>
-          <label class="filter-option">
-            <input type="checkbox" data-filter-type="showContacts">
-            熟人
           </label>
         </div>
         <div class="filter-work-group" data-work-group>
