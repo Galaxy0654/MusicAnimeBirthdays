@@ -1,6 +1,6 @@
 :root {
-  --bg: #f5f7fb;
-  --card: #fff;
+  --bg: #FFF0F2;
+  --card: RGBA(255,255,255,0.6);
   --pri: #ff6b81;
   --text: #2b2d42;
   --sub: #464c58;
@@ -13,7 +13,10 @@
   box-sizing: border-box;
 }
 
+h1 { margin:0; }
+
 body {
+  padding:32px 16px;
   margin: 0;
   min-height: 100vh;
   background: var(--bg);
@@ -24,9 +27,6 @@ body {
   width: 100%;
   max-width: 720px;
   margin: 0 auto;
-}
-
-.page.stack {
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -36,11 +36,11 @@ body {
   padding: 24px;
   border-radius: 5px;
   background: var(--card);
-  box-shadow: 0 10px 30px rgba(43, 45, 66, 0.08);
+  border: 2px solid #d2e2fc;
 }
 
 .subtitle {
-  margin: 0 0 16px;
+  margin: 0;
   color: var(--sub);
 }
 
@@ -51,7 +51,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 10%;
+  border: 2px solid #d2e2fc;
   background: var(--pri);
   color: #fff;
   font-size: 28px;
@@ -92,7 +92,7 @@ body {
 }
 
 .site-head {
-  margin-bottom: 18px;
+  margin-bottom: 0;
 }
 
 .site-nav {
@@ -100,9 +100,8 @@ body {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 6px;
   padding: 5px;
-  border: 1px solid #e4e8f0;
   border-radius: 8px;
-  background: #e9edf4;
+  background: #d2e2fc;
 }
 
 .site-nav a {
@@ -125,7 +124,6 @@ body {
 .site-nav a[aria-current="page"] {
   background: #fff;
   color: var(--pri);
-  box-shadow: 0 1px 4px rgba(43, 45, 66, 0.12);
 }
 
 .filter-panel {
@@ -135,10 +133,9 @@ body {
   gap: 12px;
   margin-top: 10px;
   padding: 12px 14px;
-  border: 1px solid #e4e8f0;
-  border-radius: 8px;
-  background: #fff;
-  box-shadow: 0 4px 14px rgba(43, 45, 66, 0.06);
+  border: 2px solid #d2e2fc;
+  border-radius: 5px;
+  background: var(--card);
 }
 
 .filter-types {
@@ -229,7 +226,7 @@ body {
 
 .filter-work-actions button:focus-visible,
 .filter-option input:focus-visible {
-  outline: 2px solid rgba(255, 107, 129, 0.35);
+  outline: 2px solid #FFF0F2;
   outline-offset: 2px;
 }
 

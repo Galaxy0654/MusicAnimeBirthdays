@@ -11,29 +11,24 @@
 <link rel="stylesheet" href="./site-ui.css">
 <title>全年生日一览</title>
 <style>
-  body { padding:24px 16px 48px; }
-
-  h1 { margin:0; }
-
   .month-nav {
     display:flex; flex-wrap:wrap; gap:6px;
     position:sticky; top:0; z-index:10;
-    background:var(--bg); padding:10px 0 12px;
+    background:var(--bg); padding:5px 5px 5px;
+    border: 2px solid #d2e2fc;
   }
   .month-nav a {
     font-size:16px; color:var(--text); text-decoration:none;
-    background:#fff; border-radius:2px; padding:6px 13px;
-    box-shadow:0 2px 8px rgba(43,45,66,.06);
+    background:var(--card); border-radius:2px; padding:6px 13px;
   }
   .month-nav a:hover { background:#fff0f3; color:var(--pri); }
 
   .month-card {
     background:var(--card); border-radius:5px; padding:20px 22px;
-    box-shadow:0 10px 30px rgba(43,45,66,.08); margin-bottom:16px;
-    scroll-margin-top:64px;
+    margin-bottom:20px; border: 2px solid #d2e2fc; scroll-margin-top:64px;
   }
   .month-title { display:flex; align-items:baseline; justify-content:space-between;
-                 font-size:21px; font-weight:600; margin:0 0 10px; }
+                 font-size:21px; font-weight:600; margin:0 0 0; }
   .month-count { font-size:16px; color:var(--sub); font-weight:400; }
 
   .day-row { padding:11px 0; border-bottom:1px solid var(--line); }
@@ -55,7 +50,7 @@
 
   /* 头像 */
   .avatar {
-    width:60px; height:60px; display:inline-flex; font-size:14px;
+    width:64px; height:64px; display:inline-flex; font-size:14px;
   }
 
   .empty-month { color:var(--sub); font-size:16px; padding:6px 0 2px; }
@@ -76,8 +71,6 @@
     </nav>
     <div id="birthdayFilters"></div>
   </header>
-
-  <h1>全年生日一览</h1>
 
   <nav class="month-nav" id="monthNav"></nav>
   <div id="months"></div>

@@ -11,31 +11,28 @@
 <link rel="stylesheet" href="./site-ui.css">
 <title>近期生日提醒</title>
 <style>
-  body { padding:32px 16px; }
-  h1 { margin:0 0 4px; }
   ul { list-style:none; margin:0; padding:0; }
 
   li.person { display:flex; align-items:center; gap:14px; padding:12px 0; border-bottom:1px solid var(--line); }
   li.person:last-child { border-bottom:none; }
   .name-row { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
-  .badge { background:#fff0f3; color:var(--pri); font-size:var(--fs-caption); padding:4px 10px;
+  .badge { color:var(--pri); font-size:var(--fs-caption); padding:4px 10px;
            border-radius:2px; white-space:nowrap; }
   .empty { color:var(--sub); font-size:20px; padding:28px 0; text-align:center; }
 
   li.day { padding:12px 0; border-bottom:1px solid var(--line); }
   li.day:last-child { border-bottom:none; }
   .day-head { display:flex; align-items:center; gap:10px; margin-bottom:6px; }
-  .day-date { font-weight:600; font-size:18px; }
-  .day-week { color:var(--sub); font-size:var(--fs-caption); }
-  .day-offset { margin-left:auto; background:#fff0f3; color:var(--pri);
-                font-size:var(--fs-caption); padding:3px 9px; border-radius:2px; white-space:nowrap; }
+  .day-date { font-weight:500; font-size:18px; }
+  .day-offset { margin-left:auto; color:var(--pri);
+                padding:3px 9px; border-radius:2px; white-space:nowrap; }
   .person-line { display:flex; align-items:center; gap:10px; padding:5px 0; }
   .person-line .name { font-weight:600; }
 
 </style>
 </head>
 <body>
-<div class="page stack">
+<div class="page">
   <header class="site-head">
     <nav class="site-nav" aria-label="页面导航">
       <a href="./index.html" aria-current="page">最近生日</a>
@@ -52,7 +49,7 @@
   </div>
 
   <div class="card">
-    <h1>未来 15 天生日</h1>
+    <h1>即将迎来生日</h1>
     <p class="subtitle" id="upcomingLabel">明天起</p>
     <ul id="upcomingList"></ul>
   </div>
@@ -107,7 +104,7 @@ function offsetText(offset) {
 function renderUpcoming(groups) {
   const total = groups.reduce((sum, group) => sum + group.people.length, 0);
   document.getElementById("upcomingLabel").textContent =
-    `最近有 ${total} 位寿星`;
+    `近日有 ${total} 位寿星`;
 
   const list = document.getElementById("upcomingList");
   if (!groups.length) {
@@ -132,7 +129,7 @@ function renderUpcoming(groups) {
     return `<li class="day">
       <div class="day-head">
         <span class="day-date">${date.getUTCMonth() + 1}月${date.getUTCDate()}日</span>
-        <span class="day-week">星期${week}</span>
+        <span class="day-date">星期${week}</span>
         <span class="day-offset">${offsetText(group.offset)}</span>
       </div>
       ${people}

@@ -8,7 +8,7 @@ window.BIRTHDAY_CONFIG = {
   SUBJECT_TYPES: {
     voiceActor: {
       label: "声优",
-      color: "#D6B82E",
+      color: "#b443e9",
       avatarDir: "CV",
     },
   },
@@ -18,7 +18,7 @@ window.BIRTHDAY_CONFIG = {
 window.BIRTHDAY_DATA = {
   works: [
     { id: "bang-dream", name: "BanG Dream!", color: "#e5004f", avatarDir: "bang" },
-    { id: "love-live", name: "LoveLive!", color: "#FF7F27", avatarDir: "LL" },
+    { id: "love-live", name: "LoveLive!", color: "#ffbb29", avatarDir: "LL" },
     { id: "revue-starlight", name: "少女歌剧", color: "#6FC960", avatarDir: "revue" },
     { id: "k-on", name: "轻音少女", color: "#069E1B", avatarDir: "K-ON" },
     { id: "girls-band-cry", name: "Girls Band Cry", color: "#6B0000", avatarDir: "GBC" },
@@ -1685,11 +1685,11 @@ window.BIRTHDAY_DATA = {
     { id: "cv:高尾奏音", name: "高尾奏音", birthday: { month: 9, day: 10, year: 2002 } },
     { id: "cv:渡濑结月", name: "渡濑结月", birthday: { month: 2, day: 18, year: 2003 } },
     { id: "cv:反田叶月", name: "反田叶月", birthday: { month: 2, day: 28, year: 2001 } },
-    { id: "cv:峰月律(皮下)", name: "峰月律(皮下)", birthday: { month: 2, day: 7, year: null } },
-    { id: "cv:宫永野乃花(皮下)", name: "宫永野乃花(皮下)", birthday: { month: 4, day: 17, year: null } },
-    { id: "cv:仲町阿拉蕾(皮下)", name: "仲町阿拉蕾(皮下)", birthday: { month: 8, day: 16, year: null } },
-    { id: "cv:藤都子(皮下)", name: "藤都子(皮下)", birthday: { month: 9, day: 19, year: null } },
-    { id: "cv:千石由乃(皮下)", name: "千石由乃(皮下)", birthday: { month: 11, day: 4, year: null } },
+    { id: "cv:峰月律", name: "峰月律", birthday: { month: 2, day: 7, year: null } },
+    { id: "cv:宫永野乃花", name: "宫永野乃花", birthday: { month: 4, day: 17, year: null } },
+    { id: "cv:仲町阿拉蕾", name: "仲町阿拉蕾", birthday: { month: 8, day: 16, year: null } },
+    { id: "cv:藤都子", name: "藤都子", birthday: { month: 9, day: 19, year: null } },
+    { id: "cv:千石由乃", name: "千石由乃", birthday: { month: 11, day: 4, year: null } },
     { id: "cv:结川麻希", name: "结川麻希", birthday: { month: 2, day: 15, year: null } },
     { id: "cv:伊驹百合绘", name: "伊驹百合绘", birthday: { month: 2, day: 24, year: null } },
     { id: "cv:千春", name: "千春", birthday: { month: 4, day: 10, year: 1995 } },
